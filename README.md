@@ -24,6 +24,10 @@ SITE     qiyijiazhen.com
 | --- | --- |
 | [glm-for-copilot](https://github.com/KiwiGaze/glm-for-copilot) | GLM-5.2 + full GLM lineup inside GitHub Copilot Chat (BYOK) — VS Code extension |
 
+## `$ git log --since="1 year ago"`
+
+[![Contributions per week over the last year](https://raw.githubusercontent.com/KiwiGaze/KiwiGaze/chart/contributions.svg)](https://github.com/KiwiGaze)
+
 <div align="center">
 
 [![Website](https://img.shields.io/badge/qiyijiazhen.com-7AA2F7?style=for-the-badge&logo=safari&logoColor=white)](https://www.qiyijiazhen.com)
