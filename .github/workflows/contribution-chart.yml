@@ -1,0 +1,39 @@
+name: Draw contribution chart
+
+on:
+  schedule:
+    - cron: "17 16 * * *" # 00:17 in Hong Kong, just after the day ends
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw chart
+        shell: bash # turns on pipefail, so a failed query keeps the last good chart
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir dist
+          gh api graphql -F login='${{ github.repository_owner }}' -f query='
+            query($login: String!) {
+              user(login: $login) {
+                contributionsCollection {
+                  contributionCalendar {
+                    totalContributions
+                    weeks { contributionDays { date contributionCount } }
+                  }
+                }
+              }
+            }' | python3 scripts/contribution_chart.py > dist/contributions.svg
+      # Own branch: the snake workflow replaces everything on `output`.
+      - uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: chart
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
