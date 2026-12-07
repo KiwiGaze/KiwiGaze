@@ -14,12 +14,14 @@ BG, EDGE, INK, MUTED, BLUE = "#1a1b26", "#292e42", "#c0caf5", "#9aa5ce", "#7aa2f
 FONT = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace"
 
 
-def weekly_totals(days):
-    """Sum 7-day blocks ending yesterday. Today is unfinished and would show as a false dip."""
-    days = days[:-1]
-    days = days[len(days) % 7 :]
-    blocks = [days[i : i + 7] for i in range(0, len(days), 7)]
-    return [(date.fromisoformat(b[-1]["date"]), sum(d["contributionCount"] for d in b)) for b in blocks]
+def weekly_totals(weeks):
+    """Total each finished calendar week.
+
+    Blocks counted back from today would regroup past days on every run, so old peaks
+    would change daily. The last week always holds today, so it is never finished.
+    """
+    finished = [week["contributionDays"] for week in weeks[:-1] if len(week["contributionDays"]) == 7]
+    return [(date.fromisoformat(days[-1]["date"]), sum(day["contributionCount"] for day in days)) for days in finished]
 
 
 def smooth_path(points):
@@ -75,8 +77,7 @@ def render(total, weeks):
 
 def main():
     calendar = json.load(sys.stdin)["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-    days = [day for week in calendar["weeks"] for day in week["contributionDays"]]
-    sys.stdout.write(render(calendar["totalContributions"], weekly_totals(days)))
+    sys.stdout.write(render(calendar["totalContributions"], weekly_totals(calendar["weeks"])))
 
 
 if __name__ == "__main__":
