@@ -8,8 +8,8 @@ import math
 import sys
 from datetime import date
 
-WIDTH, HEIGHT = 840, 270
-LEFT, RIGHT, TOP, BASE = 28, WIDTH - 28, 90, 226
+WIDTH, HEIGHT = 840, 250
+LEFT, RIGHT, TOP, BASE = 28, WIDTH - 28, 70, 206
 BG, EDGE, INK, MUTED, BLUE = "#1a1b26", "#292e42", "#c0caf5", "#9aa5ce", "#7aa2f7"
 FONT = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace"
 
@@ -44,7 +44,7 @@ def text(x, y, content, size, fill=MUTED, anchor="start", weight=400):
     )
 
 
-def render(total, weeks):
+def render(weeks):
     values = [value for _, value in weeks]
     ceiling = max(100, math.ceil(max(values) / 100) * 100)
     points = [
@@ -60,11 +60,11 @@ def render(total, weeks):
         for i in range(1, len(weeks) - 1)
         if weeks[i][0].month != weeks[i - 1][0].month
     )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-label="{total:,} GitHub contributions in the last year">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-label="GitHub contributions per week over the last year">
 <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BLUE}" stop-opacity=".55"/><stop offset="1" stop-color="{BLUE}" stop-opacity=".03"/></linearGradient></defs>
 <style>text{{font-family:{FONT}}}</style>
 <rect x=".5" y=".5" width="{WIDTH - 1}" height="{HEIGHT - 1}" rx="10" fill="{BG}" stroke="{EDGE}"/>
-<text x="{LEFT}" y="46" font-size="26" font-weight="600" fill="{INK}">{total:,}<tspan dx="10" font-size="13" font-weight="400" fill="{MUTED}">contributions in the last year</tspan></text>
+{text(LEFT, 38, "contributions per week", 13)}
 <line x1="{LEFT}" x2="{RIGHT}" y1="{BASE}" y2="{BASE}" stroke="{EDGE}"/>
 <path d="{line}L{RIGHT},{BASE}L{LEFT},{BASE}Z" fill="url(#fill)"/>
 <path d="{line}" fill="none" stroke="{BLUE}" stroke-width="2" stroke-linejoin="round"/>
@@ -77,7 +77,7 @@ def render(total, weeks):
 
 def main():
     calendar = json.load(sys.stdin)["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-    sys.stdout.write(render(calendar["totalContributions"], weekly_totals(calendar["weeks"])))
+    sys.stdout.write(render(weekly_totals(calendar["weeks"])))
 
 
 if __name__ == "__main__":

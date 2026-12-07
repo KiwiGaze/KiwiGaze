@@ -24,7 +24,6 @@ jobs:
               user(login: $login) {
                 contributionsCollection {
                   contributionCalendar {
-                    totalContributions
                     weeks { contributionDays { date contributionCount } }
                   }
                 }
