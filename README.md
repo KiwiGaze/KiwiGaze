@@ -23,8 +23,6 @@ SITE     qiyijiazhen.com
 | project | what it does |
 | --- | --- |
 | [glm-for-copilot](https://github.com/KiwiGaze/glm-for-copilot) | GLM-5.2 + full GLM lineup inside GitHub Copilot Chat (BYOK) — VS Code extension |
-| [arXiv-chat](https://github.com/KiwiGaze/arXiv-chat) | Local-first agentic RAG research assistant for arXiv CS.AI papers |
-| [Simplifying.app](https://github.com/KiwiGaze/simplifying) | AI productivity and automation platform |
 
 <div align="center">
 
