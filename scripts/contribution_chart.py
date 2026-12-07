@@ -15,7 +15,8 @@ FONT = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace"
 
 
 def weekly_totals(days):
-    """Sum 7-day blocks ending on the latest day, so the last point is never a short week."""
+    """Sum 7-day blocks ending yesterday. Today is unfinished and would show as a false dip."""
+    days = days[:-1]
     days = days[len(days) % 7 :]
     blocks = [days[i : i + 7] for i in range(0, len(days), 7)]
     return [(date.fromisoformat(b[-1]["date"]), sum(d["contributionCount"] for d in b)) for b in blocks]

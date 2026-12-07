@@ -2,7 +2,7 @@ name: Draw contribution chart
 
 on:
   schedule:
-    - cron: "17 16 * * *" # 00:17 in Hong Kong, just after the day ends
+    - cron: "17 0 * * *"
   workflow_dispatch:
 
 permissions:
